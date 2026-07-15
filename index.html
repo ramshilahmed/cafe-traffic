@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Café Road Traffic Survey</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px gray;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+.info{
+    background:#eee;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.vehicle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:15px 0;
+    padding:15px;
+    background:#fafafa;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+button{
+    background:#222;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#555;
+}
+
+.count{
+    font-size:22px;
+    font-weight:bold;
+    width:40px;
+    text-align:center;
+}
+
+.total{
+    text-align:center;
+    margin-top:25px;
+    padding:20px;
+    background:#222;
+    color:white;
+    border-radius:10px;
+    font-size:22px;
+}
+
+.reset{
+    background:red;
+    width:100%;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<h1>☕ Café Road Traffic Survey</h1>
+
+
+<div class="info">
+
+<p>
+📍 Location:
+<input type="text" id="location" placeholder="Near Cafe Road">
+</p>
+
+<p>
+⏰ Survey Start:
+<span id="time"></span>
+</p>
+
+</div>
+
+
+
+<div class="vehicle">
+
+<span>🏍 Bikes</span>
+
+<button onclick="increase('bike')">+</button>
+
+<span class="count" id="bike">0</span>
+
+</div>
+
+
+
+<div class="vehicle">
+
+<span>🚗 Cars</span>
+
+<button onclick="increase('car')">+</button>
+
+<span class="count" id="car">0</span>
+
+</div>
+
+
+
+<div class="vehicle">
+
+<span>🚌 Buses</span>
+
+<button onclick="increase('bus')">+</button>
+
+<span class="count" id="bus">0</span>
+
+</div>
+
+
+
+<div class="vehicle">
+
+<span>🚚 Trucks</span>
+
+<button onclick="increase('truck')">+</button>
+
+<span class="count" id="truck">0</span>
+
+</div>
+
+
+
+<div class="vehicle">
+
+<span>🚕 Auto Rickshaw</span>
+
+<button onclick="increase('auto')">+</button>
+
+<span class="count" id="auto">0</span>
+
+</div>
+
+
+
+<div class="vehicle">
+
+<span>🚲 Cycles</span>
+
+<button onclick="increase('cycle')">+</button>
+
+<span class="count" id="cycle">0</span>
+
+</div>
+
+
+
+<div class="total">
+
+Total Vehicles:
+<span id="total">0</span>
+
+</div>
+
+
+
+<button class="reset" onclick="resetData()">
+Reset Survey
+</button>
+
+
+</div>
+
+
+
+<script>
+
+
+let vehicles={
+bike:0,
+car:0,
+bus:0,
+truck:0,
+auto:0,
+cycle:0
+};
+
+
+
+function increase(type){
+
+vehicles[type]++;
+
+document.getElementById(type).innerHTML =
+vehicles[type];
+
+calculate();
+
+}
+
+
+
+function calculate(){
+
+let total=0;
+
+for(let v in vehicles){
+
+total+=vehicles[v];
+
+}
+
+document.getElementById("total").innerHTML=total;
+
+}
+
+
+
+function resetData(){
+
+for(let v in vehicles){
+
+vehicles[v]=0;
+
+document.getElementById(v).innerHTML=0;
+
+}
+
+calculate();
+
+}
+
+
+
+document.getElementById("time").innerHTML =
+new Date().toLocaleString();
+
+
+</script>
+
+
+</body>
+</html>
